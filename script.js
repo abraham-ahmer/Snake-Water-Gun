@@ -7,7 +7,7 @@ const msg = document.querySelector("#msg"); // access message
 const user = document.querySelector("#user-score"); // access user score
 const comp = document.querySelector("#comp-score"); // access comp score
 
-const rest = document.querySelector(".rest"); // rest property
+const restart = document.querySelector(".restart"); // rest property
 
 // computers guess
 const computerGuess = () => {
@@ -18,7 +18,7 @@ const computerGuess = () => {
 
 // draw logic
 const draw = () => {
-  msg.innerText = `game was draw`;
+  msg.innerText = "It's a draw! Try again...";
   msg.style.backgroundColor = "blue";
 };
 
@@ -27,12 +27,12 @@ const result = (userWin, userGuess, compGuess) => {
   if (userWin) {
     userScore++;
     user.innerText = userScore;
-    msg.innerText = `User won. ${userGuess} beats ${compGuess}`;
+    msg.innerText = `You win! ${userGuess} beats ${compGuess}`;
     msg.style.backgroundColor = "green";
   } else {
     computerScore++;
     comp.innerText = computerScore;
-    msg.innerText = `Computer won. ${compGuess} beats ${userGuess}`;
+    msg.innerText = `Computer wins! ${compGuess} beats ${userGuess}`;
     msg.style.backgroundColor = "red";
   }
 };
@@ -57,7 +57,7 @@ const playGame = (UserChoice) => {
 
 // Restart Logic
 
-rest.addEventListener("click", () => {
+restart.addEventListener("click", () => {
   user.innerText = 0;
   comp.innerText = 0;
 });
